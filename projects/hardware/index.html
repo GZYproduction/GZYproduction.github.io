@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>hardware · gzy</title>
+    <meta name="description" content="An experiment: how little of my own time a hardware design needs when agents do the work and my feedback turns into rules.">
+    <meta property="og:title" content="hardware · gzy">
+    <meta property="og:description" content="An experiment: how little of my own time a hardware design needs when agents do the work and my feedback turns into rules.">
+    <meta property="og:image" content="https://gzyproduction.github.io/img/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/blocks.css">
+</head>
+<body>
+    <nav>
+        <a class="home" href="/">$ gzy</a>
+        <span class="links">
+            <a href="/#projects">projects</a>
+            <a href="/cv/">cv</a>
+            <a href="/contact/">contact</a>
+        </span>
+    </nav>
+    <main>
+<h1 class="prompt">$ cat hardware</h1>
+<p class="plain-name">Audio hardware</p>
+<p class="lede">An experiment: how little of my own time a hardware design needs when agents do the work and my feedback turns into rules.</p>
+<img class="diagram" src="/img/harness-loop.svg" alt="Board design as code: requirements, generators, KiCad and checks in a loop that ran through 1,552 commits; all 18 states of the board and 33 states of two schematic sheets appear at their commits, the changes outlined, while the custom design rules grow from 0 to 91; the board is ordered when it passes every rule.">
+<h2 class="prompt">&gt; from concept to board</h2>
+<div class="media wide"><video class="loop" data-src="/media/board-montage.mp4" poster="/media/board-montage-poster.jpg" muted loop playsinline preload="none" aria-label="demo video, loops without sound; click to pause"></video></div>
+<p class="caption">concept · floorplan · placement · routing · planes · 3D · in the case</p>
+<h2 class="prompt">&gt; numbers</h2>
+<ul class="stats">
+<li><b>260</b> parts, <b>141</b> nets, 4 layers on the first board</li>
+<li><b>1,552</b> commits; design rules grown from <b>0</b> to <b>91</b></li>
+<li><b>next:</b> process v3 builds a networked XLR interface from the rules gathered so far</li>
+</ul>
+<h2 class="prompt">&gt; open question</h2>
+<p>How this scales from one person to a team, with many more agents.</p>
+<a class="back" href="/#projects">&lt; projects</a>
+    </main>
+    <footer>
+        <div class="foot">
+            <span>&copy; 2026 gzy</span>
+            <a href="https://github.com/GZYproduction">github</a>
+            <a href="/privacy/">privacy</a>
+        </div>
+        <p class="credits"></p>
+    </footer>
+    <script>
+    /* Demo videos: no player. They load and play muted in a loop when they scroll into view,
+       pause when they leave it, and a click pauses or resumes. With reduced motion they wait for a click. */
+    (function () {
+        var vids = document.querySelectorAll("video.loop");
+        if (!vids.length) return;
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        vids.forEach(function (v) {
+            var state = document.createElement("span");
+            state.className = "state";
+            v.parentNode.appendChild(state);
+            var paused = still;
+            function show() { state.textContent = paused ? "\u25b6 play" : ""; }
+            function load() { if (!v.src) v.src = v.dataset.src; }
+            v.addEventListener("click", function () {
+                paused = !paused; load();
+                if (paused) v.pause(); else v.play().catch(function () {});
+                show();
+            });
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting && !paused) { load(); v.play().catch(function () {}); }
+                    else v.pause();
+                });
+            }, { threshold: 0.35 }).observe(v);
+            show();
+        });
+    })();
+    </script>
+<script src="/os/floppy.js" defer></script>
+</body>
+</html>

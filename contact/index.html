@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>contact · gzy</title>
+    <meta name="description" content="How to reach me.">
+    <meta property="og:title" content="contact · gzy">
+    <meta property="og:description" content="How to reach me.">
+    <meta property="og:image" content="https://gzyproduction.github.io/img/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/blocks.css">
+</head>
+<body>
+    <nav>
+        <a class="home" href="/">$ gzy</a>
+        <span class="links">
+            <a href="/#projects">projects</a>
+            <a href="/cv/">cv</a>
+            <a href="/contact/">contact</a>
+        </span>
+    </nav>
+    <main>
+<h1 class="prompt">$ contact</h1>
+<ul class="stats contact">
+<li><b>mail</b> <canvas class="addr" data-m="c25vaXRjdWRvcnAueXpnQG9sbGFo" role="button" tabindex="0" aria-label="e-mail address, hidden; activate to show it"></canvas><span class="addr-note" aria-live="polite"></span></li>
+<li><b>ไทย</b> <canvas class="addr" data-m="c25vaXRjdWRvcnAueXpnQGlpZGF3YXM=" role="button" tabindex="0" aria-label="Thai e-mail address, hidden; activate to show it"></canvas><span class="addr-note" aria-live="polite"></span></li>
+<li><b>github</b> <a href="https://github.com/GZYproduction">GZYproduction</a></li>
+</ul>
+<script>
+/* The addresses never appear as text in the page: each is stored reversed and base64-encoded, decoded only when the
+   visitor asks for it, typed out into a canvas, and copied to the clipboard on the next click. */
+(function () {
+  var css = getComputedStyle(document.documentElement);
+  var accent = css.getPropertyValue("--accent").trim() || "#e5a50a";
+  var muted = "#849197";
+  function decode(m) { return atob(m).split("").reverse().join(""); }
+  function setup(c) {
+    var text = "", n = 0, dpr = window.devicePixelRatio || 1;
+    var ctx = c.getContext("2d"), font = "16px 'Fira Code', monospace", w = 0, h = 26;
+    var note = c.nextElementSibling;
+    function size(s) {
+      ctx.font = font;
+      w = Math.ceil(ctx.measureText(s + "_").width) + 4;
+      c.width = w * dpr; c.height = h * dpr; c.style.width = w + "px"; c.style.height = h + "px";
+    }
+    function draw(shown, colour, cursor) {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      ctx.font = font; ctx.textBaseline = "middle"; ctx.fillStyle = colour;
+      ctx.fillText(shown, 0, h / 2);
+      if (cursor) { ctx.fillStyle = muted; ctx.fillText("_", ctx.measureText(shown).width, h / 2); }
+    }
+    function blink() { var on = true; setInterval(function () { on = !on; draw(text, accent, on); }, 530); }
+    function reveal() {
+      text = decode(c.dataset.m);
+      c.setAttribute("aria-label", text + "; activate to copy it");
+      c.style.cursor = "copy";
+      size(text);
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { draw(text, accent, false); return; }
+      var t = setInterval(function () {
+        n++; draw(text.slice(0, n), accent, true);
+        if (n >= text.length) { clearInterval(t); blink(); }
+      }, 55);
+    }
+    function copy() {
+      var done = function () { note.textContent = " copied"; setTimeout(function () { note.textContent = ""; }, 1800); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () { location.href = "mailto:" + text; });
+      else location.href = "mailto:" + text;
+    }
+    function act() { if (text) copy(); else reveal(); }
+    c.style.cursor = "pointer";
+    size("[ show ]"); draw("[ show ]", muted, false);
+    c.addEventListener("click", act);
+    c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); act(); } });
+  }
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    document.querySelectorAll("canvas.addr").forEach(setup);
+  });
+})();
+</script>
+    </main>
+    <footer>
+        <div class="foot">
+            <span>&copy; 2026 gzy</span>
+            <a href="https://github.com/GZYproduction">github</a>
+            <a href="/privacy/">privacy</a>
+        </div>
+        <p class="credits"></p>
+    </footer>
+    <script>
+    /* Demo videos: no player. They load and play muted in a loop when they scroll into view,
+       pause when they leave it, and a click pauses or resumes. With reduced motion they wait for a click. */
+    (function () {
+        var vids = document.querySelectorAll("video.loop");
+        if (!vids.length) return;
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        vids.forEach(function (v) {
+            var state = document.createElement("span");
+            state.className = "state";
+            v.parentNode.appendChild(state);
+            var paused = still;
+            function show() { state.textContent = paused ? "\u25b6 play" : ""; }
+            function load() { if (!v.src) v.src = v.dataset.src; }
+            v.addEventListener("click", function () {
+                paused = !paused; load();
+                if (paused) v.pause(); else v.play().catch(function () {});
+                show();
+            });
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting && !paused) { load(); v.play().catch(function () {}); }
+                    else v.pause();
+                });
+            }, { threshold: 0.35 }).observe(v);
+            show();
+        });
+    })();
+    </script>
+<script src="/os/floppy.js" defer></script>
+</body>
+</html>

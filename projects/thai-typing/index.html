@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>thai typing · gzy</title>
+    <meta name="description" content="Paste a Thai text, type it word by word and hear every word you get right.">
+    <meta property="og:title" content="thai typing · gzy">
+    <meta property="og:description" content="Paste a Thai text, type it word by word and hear every word you get right.">
+    <meta property="og:image" content="https://gzyproduction.github.io/img/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/blocks.css">
+</head>
+<body>
+    <nav>
+        <a class="home" href="/">$ gzy</a>
+        <span class="links">
+            <a href="/#projects">projects</a>
+            <a href="/cv/">cv</a>
+            <a href="/contact/">contact</a>
+        </span>
+    </nav>
+    <main>
+<h1 class="prompt">$ cat thai-typing</h1>
+<p class="plain-name">Thai Typing</p>
+<p class="lede">Paste a Thai text, type it word by word and hear every word you get right.</p>
+<div class="media"><img src="/media/thai-typing.webp" width="1440" alt="The trainer in gzyOS: the text on top with the current word marked, the word turning green as it is typed, and a Thai keyboard with the next key lit."></div>
+<p class="caption keys">hold Tab to see the keys</p>
+<ul>
+<li>words, chunks between spaces, or whole lines</li>
+<li>dictation: the text is hidden and you type what you hear</li>
+<li>at the end, practise the words you missed</li>
+</ul>
+<p class="muted">Reading aloud needs a Thai voice on your computer.</p>
+<a class="back" href="/#projects">&lt; projects</a>
+<p class="muted" id="run">The diskette below runs it: tap it, or drag it into the drive. It takes a few seconds to start and needs a keyboard.</p>
+<div data-gzy-disk="thai" data-label="ไทย"></div>
+    </main>
+    <footer>
+        <div class="foot">
+            <span>&copy; 2026 gzy</span>
+            <a href="https://github.com/GZYproduction">github</a>
+            <a href="/privacy/">privacy</a>
+        </div>
+        <p class="credits"></p>
+    </footer>
+    <script>
+    /* Demo videos: no player. They load and play muted in a loop when they scroll into view,
+       pause when they leave it, and a click pauses or resumes. With reduced motion they wait for a click. */
+    (function () {
+        var vids = document.querySelectorAll("video.loop");
+        if (!vids.length) return;
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        vids.forEach(function (v) {
+            var state = document.createElement("span");
+            state.className = "state";
+            v.parentNode.appendChild(state);
+            var paused = still;
+            function show() { state.textContent = paused ? "\u25b6 play" : ""; }
+            function load() { if (!v.src) v.src = v.dataset.src; }
+            v.addEventListener("click", function () {
+                paused = !paused; load();
+                if (paused) v.pause(); else v.play().catch(function () {});
+                show();
+            });
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting && !paused) { load(); v.play().catch(function () {}); }
+                    else v.pause();
+                });
+            }, { threshold: 0.35 }).observe(v);
+            show();
+        });
+    })();
+    </script>
+<script src="/os/floppy.js" defer></script>
+</body>
+</html>

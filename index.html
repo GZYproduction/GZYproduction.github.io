@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>home · gzy</title>
+    <meta name="description" content="I build tools I use myself: for learning Thai, for playing in a band, and the audio hardware behind it.">
+    <meta property="og:title" content="home · gzy">
+    <meta property="og:description" content="I build tools I use myself: for learning Thai, for playing in a band, and the audio hardware behind it.">
+    <meta property="og:image" content="https://gzyproduction.github.io/img/share.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/blocks.css">
+</head>
+<body>
+    <nav>
+        <a class="home" href="/">$ gzy</a>
+        <span class="links">
+            <a href="/#projects">projects</a>
+            <a href="/cv/">cv</a>
+            <a href="/contact/">contact</a>
+        </span>
+    </nav>
+    <main>
+<h1 class="prompt">$ whoami <span class="who">gzy</span></h1>
+<p class="lede">I build tools I use myself: for learning Thai, for playing in a band, and the audio hardware behind it.</p>
+<div class="cards" id="projects">
+<a class="card first" href="/projects/language-reader/#demo">
+    <span class="card-pic"><img src="/img/thumbs/language-reader.jpg" alt="Thai Reader on a phone: its home screen with videos and texts, and a tapped word with its meaning"></span>
+    <span class="card-body">
+        <span class="card-name">&gt; Thai Reader</span>
+        <span class="card-line">Real Thai news and videos at your level. Tap any word to see what it means. I use it every day. (private)</span>
+        <span class="card-go">watch the 1-minute demo</span>
+    </span>
+</a>
+
+<a class="card" href="/projects/bandm8/">
+    <span class="card-pic"><img src="/img/thumbs/bandm8.jpg" alt="The guitar and drum screens with their controls"></span>
+    <span class="card-body">
+        <span class="card-name">&gt; bandm8</span>
+        <span class="card-line">A stage system for a band: every musician gets their own screen, all in sync.</span>
+        <span class="card-go">how it works</span>
+    </span>
+</a>
+
+<a class="card" href="/projects/hardware/">
+    <span class="card-pic"><img src="/img/thumbs/hardware.jpg" alt="The device in its case, a 3D render"></span>
+    <span class="card-body">
+        <span class="card-name">&gt; Audio hardware</span>
+        <span class="card-line">Circuit boards designed by AI agents under my rules.</span>
+        <span class="card-go">see the hardware</span>
+    </span>
+</a>
+
+<a class="card" href="/projects/thai-typing/#run">
+    <span class="card-pic"><img src="/img/thumbs/thai-typing.jpg" alt="The trainer: the word being typed above a Thai keyboard"></span>
+    <span class="card-body">
+        <span class="card-name">&gt; Thai Typing</span>
+        <span class="card-line">Type Thai word by word and hear it spoken.</span>
+        <span class="card-go">try it</span>
+    </span>
+</a>
+
+</div>
+<script>
+/* The button under the pointer (or of the card reached by keyboard) fills dot by dot, in ordered-dither order, and
+   empties the same way. The dots are drawn on a canvas behind the label, so nothing has to load between two steps.
+   Without scripts, or with reduced motion, the button simply inverts. */
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var BAYER = [0, 32, 8, 40, 2, 34, 10, 42, 48, 16, 56, 24, 50, 18, 58, 26, 12, 44, 4, 36, 14, 46, 6, 38, 60, 28, 52, 20,
+               62, 30, 54, 22, 3, 35, 11, 43, 1, 33, 9, 41, 51, 19, 59, 27, 49, 17, 57, 25, 15, 47, 7, 39, 13, 45, 5, 37,
+               63, 31, 55, 23, 61, 29, 53, 21];
+  var CELL = 2, TIME = 130;
+  var accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#e5a50a";
+  var list = document.querySelector(".cards");
+  list.classList.add("dissolve");
+  list.querySelectorAll(".card").forEach(function (card) {
+    var go = card.querySelector(".card-go"), canvas = document.createElement("canvas");
+    var level = 0, target = 0, last = 0, running = false;
+    canvas.setAttribute("aria-hidden", "true");
+    go.appendChild(canvas);
+    function draw(n) {                                     /* n of the 64 dots of every tile are filled */
+      var w = Math.ceil(go.clientWidth / CELL), h = Math.ceil(go.clientHeight / CELL), ctx = canvas.getContext("2d");
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = accent;
+      if (n >= 64) ctx.fillRect(0, 0, w, h);
+      else for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) if (BAYER[(y % 8) * 8 + (x % 8)] < n) ctx.fillRect(x, y, 1, 1);
+      go.classList.toggle("in", n >= 32);
+    }
+    function step(now) {
+      var d = Math.max(0, Math.min(now - last, 40)) / TIME * 64;
+      last = now;
+      level = target > level ? Math.min(target, level + d) : Math.max(target, level - d);
+      draw(Math.round(level));
+      running = level !== target;
+      if (running) requestAnimationFrame(step);
+    }
+    function to(on) {
+      target = on ? 64 : 0;
+      if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+    }
+    go.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") to(true); });
+    go.addEventListener("pointerleave", function () { to(card.matches(":focus-visible")); });
+    card.addEventListener("focus", function () { if (card.matches(":focus-visible")) to(true); });
+    card.addEventListener("blur", function () { to(false); });
+  });
+})();
+</script>
+    </main>
+    <footer>
+        <div class="foot">
+            <span>&copy; 2026 gzy</span>
+            <a href="https://github.com/GZYproduction">github</a>
+            <a href="/privacy/">privacy</a>
+        </div>
+        <p class="credits">In the picture of Thai Reader, as short excerpts: a Thai PBS news article on 110 years of Don Mueang airport and a video thumbnail from one of the YouTube channels pikaploy, TUEN or mommenu story.</p>
+    </footer>
+    <script>
+    /* Demo videos: no player. They load and play muted in a loop when they scroll into view,
+       pause when they leave it, and a click pauses or resumes. With reduced motion they wait for a click. */
+    (function () {
+        var vids = document.querySelectorAll("video.loop");
+        if (!vids.length) return;
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        vids.forEach(function (v) {
+            var state = document.createElement("span");
+            state.className = "state";
+            v.parentNode.appendChild(state);
+            var paused = still;
+            function show() { state.textContent = paused ? "\u25b6 play" : ""; }
+            function load() { if (!v.src) v.src = v.dataset.src; }
+            v.addEventListener("click", function () {
+                paused = !paused; load();
+                if (paused) v.pause(); else v.play().catch(function () {});
+                show();
+            });
+            new IntersectionObserver(function (entries) {
+                entries.forEach(function (e) {
+                    if (e.isIntersecting && !paused) { load(); v.play().catch(function () {}); }
+                    else v.pause();
+                });
+            }, { threshold: 0.35 }).observe(v);
+            show();
+        });
+    })();
+    </script>
+<script src="/os/floppy.js" defer></script>
+</body>
+</html>

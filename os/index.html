@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>gzyOS</title><meta name="robots" content="noindex">
+<style>body{margin:0;background:#000;color:#8a99a3;font:14px monospace;min-height:100vh}</style></head>
+<body><noscript>gzyOS needs JavaScript.</noscript>
+<script src="floppy.js"></script>
+<script>
+/* a direct link such as /os/#bandm8 opens that window at once, without the boot; sound starts at the first click */
+gzyLoad().then(function () {
+  var C = window.AudioContext || window.webkitAudioContext;
+  /* leaving goes back to the page that linked here, else to the site's first page */
+  function exit() { if (document.referrer.indexOf(new URL("..", location.href).href) === 0 && history.length > 1) history.back(); else location.href = "../index.html"; }
+  GZYOS.start({ base: new URL(".", location.href).href, audio: C ? new C() : null, boot: false, exit: exit });
+});
+</script></body></html>
